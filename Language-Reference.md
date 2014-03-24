@@ -85,6 +85,27 @@ def test(a: List[Int]) = a.contains(42)
 
 ```
 
+## Specifications
+Leon supports two kinds of specifications to functions and methods:
+
+### Preconditions
+Preconditions constraint the argument and is expressed using `require`. It should hold for all calls to the function.
+
+```scala
+def foo(a: Int, b: Int) = {
+  require(a > b)
+  ...
+}
+```
+
+### Postconditions
+Postconditions constraint the resulting value, and is expressed using `ensuring`:
+
+```scala
+def foo(a: Int): Int = {
+  a + 1
+} ensuring { res => res > a }
+```
 ## Expressions
 
 Leon supports most purely-functional Scala expressions:
