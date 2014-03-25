@@ -1,0 +1,11 @@
+| _program_ | *object* _id_ *{* _definition_ * *}* |
+|           | _classdef_ |
+| _definition_ | _classdef_ |
+|              | _fundef_ |
+| _classdef_   | *abstract* *class* _id_ [ *{* _fundef_ * *}* ]? |
+|              | *case* *class* _id_ *(* _args_ *)* [ *extends* _id_ ]? |
+|              | *case* *object* _id_ [ *extends* _id_ ]? |
+| _fundef_     | *def* _id_ *(* _decls_ *)* *:* _type_ *=* *{*
+                 [ *require(* _expr_ *)* ]?
+                 expr
+                 *}* [ *ensuring(* _id_ => * _expr_ *)* ]? |
