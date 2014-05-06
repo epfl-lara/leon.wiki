@@ -52,4 +52,4 @@ def test(a: Int) = {
 } ensuring { _ != 0 }
 ```
 
-Type specialization will not allow us to handle this case as `fun` will not get its type refined to either `F$43` or `F$44` depending on `a`. As a consequence, DynApply inlined from apply will remain uninterpreted and 
+Type specialization will not allow us to handle this case as `fun` will not get its type refined to either `F$43` or `F$44` depending on `a`. As a consequence, `DynApply` inlined from `apply` will remain uninterpreted and `test` will not verify.
