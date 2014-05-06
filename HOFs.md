@@ -41,15 +41,15 @@ def apply[Int, Int, F$41](f: F$41, a: Int): Int = { x => x + 1 }(a)
 
 ### Disambiguation
 
-While passing HOFs is possible, returning HOFs is problematic because it does not generally allow type-disambiguation:
+While passing HOFs is possible, other uses of HOFs are problematic because they generally do not allow type-disambiguation:
 
 ```scala
 def test(a: Int) = {
-  val f1 = {(x: Int) => x + 1} : F$43
-  val f2 = {(x: Int) => x - 1} : F$44
-  val fun = if(a>0) f1 else f2
-  apply(fun, a)
+  val f1 = { (x: Int) => x + 1 } : F$43
+  val f2 = { (x: Int) => x - 1 } : F$44
+  val fun = if (a>0) f1 else f2
+  DynApply(fun, a)
 } ensuring { _ != 0 }
 ```
 
-Type specialization will not allow us to handle this case as `fun` will not get its type refined to either `F$43` or `F$44` depending on `a`. As a consequence, `DynApply` inlined from `apply` will remain uninterpreted and `test` will not verify.
+Type specialization will not allow us to handle this case as `fun` will not get its type refined to either `F$43` or `F$44` depending on `a`. As a consequence, `DynApply` will remain uninterpreted and `test` will not verify.
