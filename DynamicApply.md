@@ -1,4 +1,4 @@
-# Handling HOFs with Dynamic Apply
+# HOFs with Dynamic Apply
 
 The idea of dynamic apply is to have a tree that will self-specialize when unrolled in templates.
 
