@@ -20,3 +20,8 @@ Allows proper Evaluator calls to functions annotated with `@extern`, Leon will r
 ### topic/smtlib
 
 Provides an SMTLib printer/solver for Leon, usable as solver through `--solvers=smt,...` vcs will get dumped to `vcs.log`. Relies on http://github.com/regb/scala-smtlib
+
+
+### topic/memoization
+
+Optimizing runtime performance of checks through memoization and static filtering of verification conditions.
