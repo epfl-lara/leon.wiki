@@ -24,4 +24,4 @@ Provides an SMTLib printer/solver for Leon, usable as solver through `--solvers=
 
 ### topic/memoization
 
-Optimizing runtime performance of checks through memoization and static filtering of verification conditions.
+Optimizing runtime performance of checks through memoization and static filtering of verification conditions. See [Checking Data Structure Properties Orders of Magnitude Faster](http://link.springer.com/chapter/10.1007%2F978-3-319-11164-3_22)
